@@ -1,58 +1,38 @@
-// import React, { useState } from 'react'
-// import ProductList from './components/ProductList'
-// import DarkModeToggle from './components/DarkModeToggle'
-// import Cart from './components/Cart'
-import React, { useState } from 'react';
-import ProductList from './components/ProductList';
+import React, { useState } from 'react'
+import ProductList from './components/ProductList'
+import DarkModeToggle from './components/DarkModeToggle'
+import Cart from './components/Cart'
 
+const App = () => {
+  const [darkMode, setDarkMode] = useState(false)
+  const [cart, setCart] = useState([])
+  const [filter, setFilter] = useState('all')
 
-function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const toggleDarkMode = () => setDarkMode(!darkMode);
-
-    // TODO: Implement state for dark mode toggle
-
-  // TODO: Implement state for cart management
-
-  // TODO: Implement state for category filtering
+  const toggleDarkMode = () => setDarkMode(!darkMode)
+  const handleAddToCart = (product) => setCart([...cart, product])
 
   return (
-    // <div>
-    //   <h1>🛒 Shopping App</h1>
-    //   <p>
-    //     Welcome! Your task is to implement filtering, cart management, and dark
-    //     mode.
-    //   </p>
+    <div>
+      <h1>🛒 Shopping App</h1>
+      <p>
+        Welcome! Your task is to implement filtering, cart management, and dark
+        mode.
+      </p>
 
-    //   {/* TODO: Render DarkModeToggle and implement dark mode functionality */}
+      <DarkModeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
 
-    //   {/* TODO: Implement category filter dropdown */}
-    //   <label>Filter by Category: </label>
-    //   <select>
-    //     <option value="all">All</option>
-    //     <option value="Fruits">Fruits</option>
-    //     <option value="Dairy">Dairy</option>
-    //   </select>
-     <div
-      style={{
-        backgroundColor: darkMode ? '#222' : '#fff',
-        color: darkMode ? '#fff' : '#000',
-        minHeight: '100vh',
-        padding: '2rem',
-      }}
-    >
-      {/* Dynamic button text for Jest test */}
-      <button onClick={toggleDarkMode}>
-        {darkMode ? 'Toggle Dark Mode: Light' : 'Toggle Dark Mode: Dark'}
-      </button>
+      <label>Filter by Category: </label>
+      <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+        <option value="all">All</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Dairy">Dairy</option>
+      </select>
 
-      <h1>Grocery Shopping App</h1>
+      <ProductList filter={filter} onAddToCart={handleAddToCart} />
 
-      <ProductList />
-
-      {/* TODO: Implement and render Cart component */}
+      <Cart cart={cart} />
     </div>
-  );
+  )
 }
 
-export default App;
+export default App

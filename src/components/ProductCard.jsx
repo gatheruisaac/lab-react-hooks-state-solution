@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from '../styles/ProductCard.module.css';
 
-const ProductCard = ({ product, addToCart, isInCart }) => {
+const ProductCard = ({ product, onAddToCart }) => {
   return (
     <div
       className={`${styles.card} ${!product.inStock ? styles.outOfStock : ''}`}
@@ -18,25 +18,18 @@ const ProductCard = ({ product, addToCart, isInCart }) => {
       <p>Price: {product.price}</p>
       <p>Status: {product.inStock ? 'In Stock' : 'Out of Stock'}</p>
 
-      {/* TODO: Implement Add to Cart button functionality */}
       <button 
         data-testid={'product-' + product.id}
-                onClick={() => addToCart(product)}
-        disabled={!product.inStock || isInCart}
+        onClick={() => onAddToCart(product)}
+        disabled={!product.inStock}
         style={{
           marginTop: '0.5rem',
           padding: '0.3rem 0.7rem',
-          cursor: !product.inStock || isInCart ? 'not-allowed' : 'pointer',
+          cursor: !product.inStock ? 'not-allowed' : 'pointer',
         }}
       >
-        {isInCart ? 'Added to Cart' : 'Add to Cart'}
+        Add to Cart
       </button>
-           {/* Cart message */}
-      {isInCart && (
-        <p style={{ fontSize: '0.8rem', color: 'green' }}>
-          {product.name} is in your cart
-        </p>
-      )}
     </div>
   );
 };
